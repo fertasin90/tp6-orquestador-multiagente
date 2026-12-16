@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tp6-orquestador-multiagente"
+version = "0.1.0"
+description = "Pre-entrega 6: supervisor, investigacion y analisis con LangGraph."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph==1.2.25",
+    "langgraph-checkpoint-sqlite==3.1.3",
+    "aiosqlite==0.22.1",
+    "langchain-core==1.9.0",
+    "langchain-openai==1.8.6",
+    "openai==3.63.0",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.4",
+]
+
+[project.scripts]
+tp6-verificar = "verificar_entorno:main"
+tp6 = "main:main"
+
+[tool.setuptools]
+py-modules = ["configuracion", "verificar_entorno", "state", "tools", "contexts", "models", "validation", "graph", "main", "offline_demo"]
+
+[tool.setuptools.data-files]
+"data" = ["data/tarifas.json"]
+"data/fuentes" = ["data/fuentes/horizonte.md", "data/fuentes/rapido_sur.md", "data/fuentes/ecoruta.md"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agents", "agents.*"]

@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "mode": "openai",
+  "created_at_utc": "2026-12-16T22:09:56.378559+00:00",
+  "thread_id": "demo-real",
+  "question": "Investigá las tarifas para 120 envíos mensuales a CABA. Compará el costo mensual y recomendá la opción más económica con un plazo máximo de 3 días hábiles desde el despacho. Citá las fuentes.",
+  "task_completed": true,
+  "task": {
+    "zone": "CABA",
+    "shipments": 120,
+    "max_delivery_days": 3
+  },
+  "limits": {
+    "supervisor_rounds": 6,
+    "refinements_per_agent": 1,
+    "recursion_limit": 20,
+    "specialist_context_chars": 12000
+  },
+  "contributions": [
+    {
+      "agent": "supervisor",
+      "action": "researcher",
+      "detail": "Se requiere investigación de tarifas específicas para cumplir con la solicitud del usuario.",
+      "tool_calls": [],
+      "input_chars": 0
+    },
+    {
+      "agent": "researcher",
+      "action": "buscar_fuentes",
+      "detail": "3 tarifas documentadas para CABA.",
+      "tool_calls": [
+        {
+          "name": "buscar_tarifas",
+          "args": {
+            "zone": "CABA"
+          },
+          "id": "call_Ea1hdwIPqRd9Bb4RGIyVyBCp"
+        }
+      ],
+      "input_chars": 258
+    },
+    {
+      "agent": "supervisor",
+      "action": "analyst",
+      "detail": "Se requiere un análisis de costos para determinar la opción más económica con el plazo máximo de 3 días hábiles.",
+      "tool_calls": [],
+      "input_chars": 0
+    },
+    {
+      "agent": "analyst",
+      "action": "calcular_costos",
+      "detail": "3 alternativas calculadas en centavos enteros.",
+      "tool_calls": [
+        {
+          "name": "comparar_costos",
+          "args": {
+            "quote_ids": [
+              "H-CABA",
+              "R-CABA",
+              "E-CABA"
+            ]
+          },
+          "id": "call_38Frf0lD6dyA3GDUnVu3oBin"
+        }
+      ],
+      "input_chars": 1224
+    },
+    {
+      "agent": "supervisor",
+      "action": "synthesis",
+      "detail": "Se han encontrado tarifas adecuadas para el destino y plazo solicitados, y se ha realizado el análisis correspondiente.",
+      "tool_calls": [],
+      "input_chars": 0
+    },
+    {
+      "agent": "synthesis",
+      "action": "finalizar",
+      "detail": "Fuentes y cálculos revalidados antes de responder.",
+      "tool_calls": [],
+      "input_chars": 0
+    }
+  ],
+  "research": {
+    "zone": "CABA",
+    "quotes": [
+      {
+        "quote_id": "H-CABA",
+        "provider": "Horizonte",
+        "zone": "CABA",
+        "unit_cents": 450000,
+        "monthly_fee_cents": 0,
+        "delivery_days": 3,
+        "source": "data/fuentes/horizonte.md#caba",
+        "excerpt": "CABA: $4.500,00 por envío; sin abono mensual; hasta 3 días hábiles desde el despacho."
+      },
+      {
+        "quote_id": "R-CABA",
+        "provider": "Rápido Sur",
+        "zone": "CABA",
+        "unit_cents": 390000,
+        "monthly_fee_cents": 6000000,
+        "delivery_days": 2,
+        "source": "data/fuentes/rapido_sur.md#caba",
+        "excerpt": "CABA: $3.900,00 por envío más un abono mensual de $60.000,00; hasta 2 días hábiles desde el despacho."
+      },
+      {
+        "quote_id": "E-CABA",
+        "provider": "EcoRuta",
+        "zone": "CABA",
+        "unit_cents": 360000,
+        "monthly_fee_cents": 0,
+        "delivery_days": 5,
+        "source": "data/fuentes/ecoruta.md#caba",
+        "excerpt": "CABA: $3.600,00 por envío; sin abono mensual; hasta 5 días hábiles desde el despacho."
+      }
+    ],
+    "catalog_version": "ejercicio-2026-12-v1",
+    "fictional": true
+  },
+  "analysis": {
+    "shipments": 120,
+    "zone": "CABA",
+    "max_delivery_days": 3,
+    "rows": [
+      {
+        "quote_id": "H-CABA",
+        "provider": "Horizonte",
+        "total_cents": 54000000,
+        "total_ars": "540.000,00 ARS",
+        "delivery_days": 3,
+        "eligible": true,
+        "source": "data/fuentes/horizonte.md#caba"
+      },
+      {
+        "quote_id": "R-CABA",
+        "provider": "Rápido Sur",
+        "total_cents": 52800000,
+        "total_ars": "528.000,00 ARS",
+        "delivery_days": 2,
+        "eligible": true,
+        "source": "data/fuentes/rapido_sur.md#caba"
+      },
+      {
+        "quote_id": "E-CABA",
+        "provider": "EcoRuta",
+        "total_cents": 43200000,
+        "total_ars": "432.000,00 ARS",
+        "delivery_days": 5,
+        "eligible": false,
+        "source": "data/fuentes/ecoruta.md#caba"
+      }
+    ],
+    "recommended_ids": [
+      "R-CABA"
+    ],
+    "formula": "envíos × tarifa_unitaria_centavos + abono_mensual_centavos"
+  },
+  "final_answer": "Comparación con tarifas ficticias de prueba (ARS, paquetes estándar de hasta 1 kg).\nDestino: CABA. Envíos mensuales: 120.\nPlazo: hasta 3 días hábiles desde el despacho.\n\n| Proveedor | Costo mensual | Plazo máximo hábil | Cumple plazo |\n| --- | ---: | ---: | --- |\n| Horizonte | 540.000,00 ARS | 3 días | Sí |\n| Rápido Sur | 528.000,00 ARS | 2 días | Sí |\n| EcoRuta | 432.000,00 ARS | 5 días | No |\n\nMenor costo que cumple el plazo: Rápido Sur, por 528.000,00 ARS al mes.\n\nCálculo: cantidad de envíos × tarifa por envío + abono mensual (una vez).\n\nFuentes verificadas:\n- [H-CABA] data/fuentes/horizonte.md#caba: CABA: $4.500,00 por envío; sin abono mensual; hasta 3 días hábiles desde el despacho.\n- [R-CABA] data/fuentes/rapido_sur.md#caba: CABA: $3.900,00 por envío más un abono mensual de $60.000,00; hasta 2 días hábiles desde el despacho.\n- [E-CABA] data/fuentes/ecoruta.md#caba: CABA: $3.600,00 por envío; sin abono mensual; hasta 5 días hábiles desde el despacho.",
+  "usage": [
+    {
+      "role": "supervisor",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 605,
+        "output_tokens": 73,
+        "total_tokens": 678,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "role": "researcher",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 335,
+        "output_tokens": 17,
+        "total_tokens": 352,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "role": "researcher",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 693,
+        "output_tokens": 270,
+        "total_tokens": 963,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "role": "supervisor",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 952,
+        "output_tokens": 76,
+        "total_tokens": 1028,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "role": "analyst",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 693,
+        "output_tokens": 29,
+        "total_tokens": 722,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "role": "analyst",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 992,
+        "output_tokens": 168,
+        "total_tokens": 1160,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    },
+    {
+      "role": "supervisor",
+      "model": "gpt-4o-mini-2024-07-18",
+      "tokens": {
+        "input_tokens": 1209,
+        "output_tokens": 68,
+        "total_tokens": 1277,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ]
+}

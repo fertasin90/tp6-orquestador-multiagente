@@ -1,0 +1,3 @@
+# Las dependencias y sus versiones se declaran en pyproject.toml.
+# Instala este proyecto en modo editable para trabajar desde VS Code.
+-e .
